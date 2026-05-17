@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farseers — 전자상거래 컨설팅 & 운영대행</title>
+  <meta name="description" content="Farseers는 데이터 기반 전자상거래 컨설팅과 운영대행으로 브랜드의 성장을 가속합니다." />
+  <link rel="icon" type="image/jpeg" href="farseers_logo.jpg" />
+  <style>
+    :root {
+      --bg: #f7f8fc;
+      --bg-soft: #ffffff;
+      --fg: #0f172a;
+      --muted: #5b6478;
+      --brand: #4f6bff;
+      --brand-2: #7c3aed;
+      --accent: #0ea5b7;
+      --card: #ffffff;
+      --border: rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+      --maxw: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+        "Pretendard", "Noto Sans KR", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--fg);
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(79,107,255,0.12), transparent 60%),
+        radial-gradient(900px 500px at -10% 10%, rgba(124,58,237,0.10), transparent 60%),
+        var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: saturate(150%) blur(10px);
+      background: rgba(255, 255, 255, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .logo-img {
+      height: 36px;
+      width: auto;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+    .nav-links {
+      display: flex; gap: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .nav-links a:hover { color: var(--fg); }
+    .cta {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      border: 0;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+      box-shadow: 0 8px 24px rgba(79,107,255,0.28);
+    }
+    .cta:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(79,107,255,0.38); }
+    .cta.ghost {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--fg);
+      box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 72px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(14,165,183,0.08);
+      padding: 6px 12px;
+      border: 1px solid rgba(14,165,183,0.25);
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(34px, 6vw, 60px);
+      line-height: 1.1;
+      margin: 0 0 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    h1 .grad {
+      background: linear-gradient(135deg, #4f6bff, #7c3aed 60%, #0ea5b7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 18px);
+      max-width: 720px;
+      margin: 0 auto 28px;
+    }
+    .hero-cta {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 64px 0 0;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    }
+    .stat .num {
+      font-size: 28px; font-weight: 800; letter-spacing: -0.01em;
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .stat .label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    @media (max-width: 720px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Section */
+    section { padding: 88px 0; }
+    .section-head { text-align: center; margin-bottom: 40px; }
+    .section-head h2 {
+      font-size: clamp(26px, 3.6vw, 36px);
+      margin: 0 0 10px;
+      letter-spacing: -0.01em;
+    }
+    .section-head p { color: var(--muted); margin: 0; }
+
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(79,107,255,0.35);
+      box-shadow: 0 12px 32px rgba(79,107,255,0.12);
+    }
+    .icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(79,107,255,0.15), rgba(124,58,237,0.15));
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      font-size: 22px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    @media (max-width: 900px) { .services { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .services { grid-template-columns: 1fr; } }
+
+    /* Process */
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      position: relative;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    }
+    .step .n {
+      font-size: 12px; color: var(--accent); letter-spacing: 2px; font-weight: 700;
+    }
+    .step h4 { margin: 6px 0 6px; font-size: 16px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14px; }
+    @media (max-width: 900px) { .process { grid-template-columns: 1fr 1fr; } }
+
+    /* Contact */
+    .contact-wrap {
+      max-width: 720px; margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 4px 24px rgba(15,23,42,0.06);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 6px; }
+    input, textarea, select {
+      width: 100%;
+      background: #ffffff;
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(79,107,255,0.55);
+      box-shadow: 0 0 0 4px rgba(79,107,255,0.12);
+    }
+    textarea { resize: vertical; min-height: 120px; }
+    .field { margin-bottom: 14px; }
+    .form-actions { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .toast {
+      margin-top: 14px; padding: 10px 14px; border-radius: 10px;
+      background: rgba(14,165,183,0.10);
+      border: 1px solid rgba(14,165,183,0.30);
+      color: #0e7a88;
+      font-size: 14px;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .foot {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo" aria-label="Farseers — Seeing Beyond">
+        <img class="logo-img" src="farseers_logo.jpg" alt="Farseers 주식회사 파시어스 — SEEING BEYOND" />
+      </a>
+      <nav class="nav-links" aria-label="primary">
+        <a href="#services">서비스</a>
+        <a href="#process">진행 방식</a>
+        <a href="#about">소개</a>
+        <a href="#contact">문의</a>
+      </nav>
+      <a href="#contact" class="cta">상담 신청</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow reveal">E-Commerce Growth Partner</span>
+        <h1 class="reveal">
+          멀리 보고, 빠르게 실행한다.<br/>
+          <span class="grad">Farseers</span>가 함께합니다.
+        </h1>
+        <p class="lead reveal">
+          Farseers는 데이터 기반 전자상거래 컨설팅과 운영대행 전문 에이전시입니다.
+          브랜드 진단부터 채널 운영, 광고, CRM까지 — 매출이 자라는 구조를 설계합니다.
+        </p>
+        <div class="hero-cta reveal">
+          <a href="#contact" class="cta">무료 진단 받기</a>
+          <a href="#services" class="cta ghost">서비스 살펴보기</a>
+        </div>
+
+        <div class="stats reveal">
+          <div class="stat"><div class="num" data-count="120">0</div><div class="label">파트너 브랜드</div></div>
+          <div class="stat"><div class="num" data-count="38">0</div><div class="label">평균 매출 성장률 (%)</div></div>
+          <div class="stat"><div class="num" data-count="12">0</div><div class="label">운영 채널</div></div>
+          <div class="stat"><div class="num" data-count="7">0</div><div class="label">평균 경력 (년)</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>무엇을 도와드리나요</h2>
+          <p>전자상거래 전 영역을 커버하는 풀스택 서비스</p>
+        </div>
+        <div class="services">
+          <div class="card reveal">
+            <div class="icon">🧭</div>
+            <h3>전략 컨설팅</h3>
+            <p>시장·경쟁·데이터 분석을 기반으로 브랜드 포지셔닝과 채널 전략을 설계합니다.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">🛒</div>
+            <h3>스토어 운영대행</h3>
+            <p>네이버, 쿠팡, 자사몰 등 멀티채널 입점·상세페이지·CS·MD를 통합 운영합니다.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">📈</div>
+            <h3>퍼포먼스 마케팅</h3>
+            <p>검색·SNS·리타겟팅 광고를 통합 운영하여 ROAS를 지속적으로 개선합니다.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">🎨</div>
+            <h3>크리에이티브 제작</h3>
+            <p>전환을 끌어내는 상세페이지, 광고 소재, 영상 콘텐츠를 인하우스로 제작합니다.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">💬</div>
+            <h3>CRM & 리텐션</h3>
+            <p>고객 데이터를 세분화하여 LTV를 높이는 자동화 메시지·로열티 프로그램을 구축합니다.</p>
+          </div>
+          <div class="card reveal">
+            <div class="icon">🌏</div>
+            <h3>글로벌 셀링</h3>
+            <p>Amazon, Shopify, Shopee 등 해외 채널 진출과 현지화 운영을 지원합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>일하는 방식</h2>
+          <p>진단 → 설계 → 실행 → 최적화 — 4단계 사이클</p>
+        </div>
+        <div class="process">
+          <div class="step reveal">
+            <div class="n">STEP 01</div>
+            <h4>진단</h4>
+            <p>현재 매출 구조, 채널 효율, 고객 데이터를 분석하여 성장 병목을 찾습니다.</p>
+          </div>
+          <div class="step reveal">
+            <div class="n">STEP 02</div>
+            <h4>설계</h4>
+            <p>KPI와 로드맵을 정의하고, 채널 믹스와 운영·마케팅 계획을 구체화합니다.</p>
+          </div>
+          <div class="step reveal">
+            <div class="n">STEP 03</div>
+            <h4>실행</h4>
+            <p>전담 PM과 운영팀이 채널, 광고, 크리에이티브를 직접 실행합니다.</p>
+          </div>
+          <div class="step reveal">
+            <div class="n">STEP 04</div>
+            <h4>최적화</h4>
+            <p>주간 데이터 리포트를 기반으로 가설을 검증하고 빠르게 반복 개선합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Farseers를 소개합니다</h2>
+          <p>멀리 내다보는 시야, 가까이서 함께하는 실행력</p>
+        </div>
+        <div class="contact-wrap reveal" style="text-align:center;">
+          <p style="margin:0; color:var(--muted); font-size:15.5px;">
+            <strong style="color:var(--fg);">Farseers</strong>는 브랜드의 잠재력을 데이터로 증명하는 전자상거래 파트너입니다.
+            대형 커머스, D2C 스타트업, 글로벌 셀러까지 — 단계에 맞는 성장 전략과 실행을 제공합니다.
+            우리는 “대행”이 아닌, <em>브랜드의 확장된 팀</em>으로 함께 일합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>지금 문의하기</h2>
+          <p>영업일 기준 1일 이내에 담당자가 연락드립니다.</p>
+        </div>
+        <form class="contact-wrap reveal" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">이름 *</label>
+              <input id="name" name="name" type="text" required placeholder="홍길동" />
+            </div>
+            <div class="field">
+              <label for="company">회사/브랜드</label>
+              <input id="company" name="company" type="text" placeholder="Farseers Inc." />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="email">이메일 *</label>
+              <input id="email" name="email" type="email" required placeholder="you@brand.com" />
+            </div>
+            <div class="field">
+              <label for="interest">관심 서비스</label>
+              <select id="interest" name="interest">
+                <option>전략 컨설팅</option>
+                <option>스토어 운영대행</option>
+                <option>퍼포먼스 마케팅</option>
+                <option>크리에이티브 제작</option>
+                <option>CRM & 리텐션</option>
+                <option>글로벌 셀링</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">문의 내용</label>
+            <textarea id="message" name="message" placeholder="현재 채널/매출 규모, 고민하시는 부분을 자유롭게 적어주세요."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="cta">문의 보내기</button>
+          </div>
+          <div class="toast" id="toast">감사합니다! 문의가 정상적으로 접수되었습니다.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>© <span id="year"></span> Farseers. All rights reserved.</div>
+      <div>contact@farseers.co · Seoul, KR</div>
+    </div>
+  </footer>
+
+  <script>
+    // 연도 자동 업데이트
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 스크롤 시 등장 애니메이션
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // 숫자 카운트업
+    const countUp = (el) => {
+      const target = parseInt(el.dataset.count, 10);
+      const duration = 1200;
+      const start = performance.now();
+      const tick = (now) => {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString();
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const statIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          countUp(e.target);
+          statIO.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach((el) => statIO.observe(el));
+
+    // 부드러운 앵커 스크롤
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (id.length > 1) {
+          const target = document.querySelector(id);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+
+    // 폼 제출 (데모용 — 실제 전송은 백엔드 연결 필요)
+    const form = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      if (!name || !email) {
+        alert('이름과 이메일은 필수 입력입니다.');
+        return;
+      }
+      toast.classList.add('show');
+      form.reset();
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    });
+  </script>
+</body>
+</html>
